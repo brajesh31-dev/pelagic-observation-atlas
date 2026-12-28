@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {parseCSV,filter,stats,convert,exportCSV} from '../model.mjs';
+const text=fs.readFileSync(new URL('../data/teaching.csv',import.meta.url),'utf8'),rows=parseCSV(text); assert.equal(rows.length,36);
+assert.equal(new Set(rows.map(r=>r.station)).size,3);
+const primary=rows[0].station;const sel=filter(rows,{station:primary,compare:'',from:'2025-01-01',to:'2025-03-31'});assert.equal(sel.length,3);assert.equal(stats(sel).count,3);assert.equal(convert(0,'F'),32);assert.equal(convert(10,'F',true),18);assert.equal(stats([]),null);
+assert.deepEqual(parseCSV(exportCSV(rows)),rows);
+assert.equal(filter(rows,{station:primary,from:'2026-01-01'}).length,0);
+const header='station,date,latitude,longitude,temperature_c,source\n';
+assert.throws(()=>parseCSV(header+'A,2025-02-29,20,30,21,source'));
+assert.throws(()=>parseCSV(header+'A,2025-01-01,91,30,21,source'));
+assert.throws(()=>parseCSV(header+'A,2025-01-01,20,30,,source'));
+assert.throws(()=>parseCSV(header+'A,2025-01-01,20,30,21,source\nA,2025-01-01,20,30,22,source'));
+assert.equal(parseCSV(header+'"A, B",2025-01-01,20,30,21,"Source ""one"""')[0].source,'Source "one"');
+assert.match(exportCSV([{station:'=1+1',date:'2025-01-01',latitude:-2,longitude:-3,temperature_c:21,source:'sample'}]),/\n'=1\+1,/);
+console.log('14 model and data integrity assertions passed');
