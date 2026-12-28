@@ -4,6 +4,10 @@ An original, dependency-free ocean-observation explorer by Brajesh Kumar. Compar
 
 **Data notice:** the included 36 teaching observations are synthetic examples. They are not NASA, NOAA, satellite or buoy measurements. The independent project is inspired by the public NASA Space Apps 2025 challenge *Deep Dive: Immersive Data Stories from Ocean to Sky*, not an official entry or affiliated product.
 
+## Live demo
+
+[Open Pelagic Observation Atlas](https://brajesh31-dev.github.io/pelagic-observation-atlas/) · [Actions](https://github.com/brajesh31-dev/pelagic-observation-atlas/actions) · [Test evidence](docs/TESTING.md)
+
 ## Run locally
 
 Serve the folder with any static HTTP server (for example `python -m http.server 8000`), then open the local address. Node's built-in assertions run with `node tests/model.test.mjs`. No npm installation is needed.
